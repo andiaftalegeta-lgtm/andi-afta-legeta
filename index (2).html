@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087443">
+<title>ANDI AFTA LEGETA | አንድ አፍታ ለጌታ</title>
+<style>
+:root{--green:#087443;--deep:#075b36;--pale:#eaf7ef;--ink:#173329;--muted:#63766c;--line:#dce9e0}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Ethiopic",sans-serif;background:#f5faf6;color:var(--ink)}
+header{background:linear-gradient(135deg,var(--deep),#0b8a51);color:white;padding:22px 16px 28px;text-align:center}
+.logo{width:58px;height:58px;margin:0 auto 10px;border:2px solid #d8f3df;border-radius:18px;display:grid;place-items:center;font-size:30px;background:#ffffff18}
+h1{font-size:23px;margin:4px 0}.sub{font-size:14px;opacity:.92;margin:7px 0}
+main{max-width:520px;margin:-14px auto 30px;padding:0 14px}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 26px #153e2510}
+.tabs{display:flex;background:var(--pale);padding:4px;border-radius:12px;gap:4px;margin-bottom:18px}
+.tabs button{flex:1;border:0;padding:11px;border-radius:9px;background:transparent;color:var(--deep);font-weight:700;cursor:pointer}
+.tabs button.active{background:var(--green);color:white}
+h2{font-size:20px;margin:0 0 6px}.hint{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 16px}
+label{display:block;font-size:13px;font-weight:700;margin:13px 0 6px}
+input,select{width:100%;padding:12px;border:1px solid #cbdccf;border-radius:10px;font-size:15px;background:white;color:var(--ink)}
+input:focus,select:focus{outline:2px solid #9bd6b2;border-color:var(--green)}
+.primary{width:100%;margin-top:18px;padding:13px;border:0;border-radius:11px;background:var(--green);color:white;font-size:16px;font-weight:700;cursor:pointer}
+.note{background:#fff8e7;border:1px solid #f0dfb5;border-radius:10px;padding:11px;font-size:12px;line-height:1.5;color:#66511e;margin-top:15px}
+.message{display:none;margin-top:12px;padding:11px;border-radius:9px;background:var(--pale);color:var(--deep);font-size:13px;line-height:1.5}
+.hidden{display:none}.small{text-align:center;color:var(--muted);font-size:12px;margin:17px 0 0}
+footer{text-align:center;padding:0 16px 28px;color:var(--muted);font-size:12px}
+a{color:var(--green)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" aria-hidden="true">📖</div>
+  <h1>ANDI AFTA LEGETA</h1>
+  <div class="sub">አንድ አፍታ ለጌታ</div>
+  <div class="sub">በእምነት፣ በፍቅር፣ በአንድነት</div>
+</header>
+<main>
+<section class="panel">
+  <div class="tabs">
+    <button id="signupTab" class="active" type="button" onclick="showTab('signup')">መመዝገቢያ / Sign Up</button>
+    <button id="loginTab" type="button" onclick="showTab('login')">መግቢያ / Login</button>
+  </div>
+  <form id="signupForm">
+    <h2>አዲስ አባል ይሁኑ</h2>
+    <p class="hint">ወደ ክርስቲያናዊ የአንድነት ማህበረሰባችን እንኳን በደህና መጡ።</p>
+    <label for="fullName">ሙሉ ስም / Full name</label>
+    <input id="fullName" autocomplete="name" required placeholder="ሙሉ ስምዎን ያስገቡ">
+    <label for="phone">ስልክ ቁጥር / Phone number</label>
+    <input id="phone" type="tel" autocomplete="tel" required placeholder="+251...">
+    <label for="email">ኢሜይል / Email address</label>
+    <input id="email" type="email" autocomplete="email" required placeholder="name@example.com">
+    <label for="password">የይለፍ ቃል / Password</label>
+    <input id="password" type="password" autocomplete="new-password" minlength="8" required placeholder="ቢያንስ 8 ቁምፊዎች">
+    <label for="confirmPassword">የይለፍ ቃሉን ድገሙ / Confirm password</label>
+    <input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="የይለፍ ቃሉን እንደገና ያስገቡ">
+    <button class="primary" type="submit">መመዝገብ / Create account</button>
+    <div id="signupMessage" class="message" role="status"></div>
+  </form>
+  <form id="loginForm" class="hidden">
+    <h2>ወደ መለያዎ ይግቡ</h2>
+    <p class="hint">በኢሜይልዎና በይለፍ ቃልዎ ይግቡ።</p>
+    <label for="loginEmail">ኢሜይል / Email</label>
+    <input id="loginEmail" type="email" autocomplete="email" required placeholder="name@example.com">
+    <label for="loginPassword">የይለፍ ቃል / Password</label>
+    <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="የይለፍ ቃል">
+    <button class="primary" type="submit">ግባ / Login</button>
+    <div id="loginMessage" class="message" role="status"></div>
+  </form>
+  <div class="note"><strong>ማስታወሻ / Important:</strong> ይህ የመመዝገቢያ ገጽ የፊት ገጽ ናሙና (UI prototype) ብቻ ነው። ገና መለያ አይፈጥርም፣ መረጃም አያስቀምጥም። እውነተኛና ደህንነቱ የተጠበቀ Sign Up/Login እንዲሰራ በቀጣይ Firebase ወይም ሌላ backend ማገናኘት ያስፈልጋል። እዚህ እውነተኛ የይለፍ ቃልዎን አያስገቡ።</div>
+  <p class="small">ለሁሉም ክርስቲያኖች • ነፃ አባልነት • በፍቅርና በአክብሮት</p>
+</section>
+</main>
+<footer>© ANDI AFTA LEGETA</footer>
+<script>
+function showTab(tab){
+ const signup=tab==='signup';
+ document.getElementById('signupForm').classList.toggle('hidden',!signup);
+ document.getElementById('loginForm').classList.toggle('hidden',signup);
+ document.getElementById('signupTab').classList.toggle('active',signup);
+ document.getElementById('loginTab').classList.toggle('active',!signup);
+}
+document.getElementById('signupForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const p=document.getElementById('password').value;
+ const cp=document.getElementById('confirmPassword').value;
+ const msg=document.getElementById('signupMessage');
+ if(p!==cp){msg.textContent='የይለፍ ቃሎቹ አይዛመዱም። / Passwords do not match.';msg.style.display='block';return;}
+ if(!/[A-Z]/.test(p)||!/[a-z]/.test(p)||!/[0-9]/.test(p)||!/[!@#$%^&*(),.?":{}|<>_\-]/.test(p)){
+ msg.textContent='ይህ ናሙና ገጽ ብቻ ነው። የይለፍ ቃል ቢያንስ 8 ቁምፊ፣ ትልቅና ትንሽ ፊደል፣ ቁጥር እና ልዩ ምልክት ሊኖረው ይገባል።';
+ msg.style.display='block';return;
+ }
+ msg.textContent='የገጹን ንድፍ በትክክል ሞልተዋል። እውነተኛ ምዝገባ ለማድረግ backend ማገናኘት ይቀራል።';msg.style.display='block';
+});
+document.getElementById('loginForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const msg=document.getElementById('loginMessage');
+ msg.textContent='Login ገጹ ዝግጁ ነው፤ እውነተኛ መግቢያ እንዲሰራ backend ማገናኘት ያስፈልጋል።';
+ msg.style.display='block';
+});
+</script>
+</body>
+</html>
